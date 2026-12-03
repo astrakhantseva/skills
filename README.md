@@ -45,8 +45,8 @@ python -m pip install pymupdf pdfplumber python-docx openpyxl
 
 Набор скачивается одним из двух способов.
 
-1. Со страницы выпуска [v2.0](https://github.com/astrakhantseva/navyki-ocenshchika/releases/tag/v2.0) скачать файл `navyki-ocenshchika-2.0.zip`. Папка `.dsh` находится в корне этого архива.
-2. На странице репозитория нажать **Code**, затем **Download ZIP**. В этом архиве папка `.dsh` находится внутри папки `navyki-ocenshchika-main`.
+1. Со страницы выпуска [v2.0](https://github.com/astrakhantseva/skills/releases/tag/v2.0) скачать файл `navyki-ocenshchika-2.0.zip`. Папка `.dsh` находится в корне этого архива.
+2. На странице репозитория нажать **Code**, затем **Download ZIP**. В этом архиве папка `.dsh` находится внутри папки `skills-main`.
 
 Порядок установки в новую рабочую папку.
 
@@ -59,7 +59,7 @@ python -m pip install pymupdf pdfplumber python-docx openpyxl
    Expand-Archive -Path ".\navyki-ocenshchika-2.0.zip" -DestinationPath "." -Force
    ```
 
-   В Проводнике для этого выбрать «Извлечь все» и оставить в поле папки назначения только корень рабочей папки, в 7-Zip выбрать «Извлечь в ".\"», в другой системе выполнить `unzip navyki-ocenshchika-2.0.zip -d .`. Из архива **Download ZIP** в корень рабочей папки копируется папка `.dsh` из папки `navyki-ocenshchika-main`.
+   В Проводнике для этого выбрать «Извлечь все» и оставить в поле папки назначения только корень рабочей папки, в 7-Zip выбрать «Извлечь в ".\"», в другой системе выполнить `unzip navyki-ocenshchika-2.0.zip -d .`. Из архива **Download ZIP** в корень рабочей папки копируется папка `.dsh` из папки `skills-main`.
 4. Проверить структуру и число файлов.
 
    ```powershell
