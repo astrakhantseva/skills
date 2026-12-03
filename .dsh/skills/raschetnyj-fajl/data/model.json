@@ -1,0 +1,2357 @@
+{
+    "meta":  {
+                 "object":  "ЗАПОЛНИТЬ: объект оценки",
+                 "valuation_date":  "ЗАПОЛНИТЬ",
+                 "report":  "Склад/Отчет.pdf",
+                 "report_text":  "Склад/Результаты/Отчет_текст.md",
+                 "output":  "Склад/Результаты/Расчетный файл по складу.xlsx",
+                 "model_version":  "1.0"
+             },
+    "controls":  {
+                     "switch":  {
+                                    "label":  "Переключатель ставки аренды",
+                                    "value":  "расчетная",
+                                    "options":  [
+                                                    "расчетная",
+                                                    "ручная"
+                                                ],
+                                    "quote":  "Переключатель: расчетная — ставка с листа «Аренда», ручная — ячейка D6",
+                                    "page":  ""
+                                },
+                     "manual_rate":  {
+                                         "label":  "Ручная ставка аренды, руб./кв.м/мес",
+                                         "value":  null,
+                                         "quote":  "ЗАПОЛНИТЬ",
+                                         "page":  null
+                                     },
+                     "step":  {
+                                  "label":  "Шаг округления итога (учебное допущение)",
+                                  "value":  null,
+                                  "quote":  "ЗАПОЛНИТЬ",
+                                  "page":  null,
+                                  "assumption":  true,
+                                  "report_value":  null
+                              }
+                 },
+    "inputs":  [
+                   {
+                       "id":  "I_AREA",
+                       "section":  "Объект оценки",
+                       "label":  "Общая площадь объекта оценки",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_LAND",
+                       "section":  "Объект оценки",
+                       "label":  "Площадь земельного участка объекта оценки",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_ADMIN_AREA",
+                       "section":  "Объект оценки",
+                       "label":  "Площадь административно-офисной части",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_PROD_AREA",
+                       "section":  "Объект оценки",
+                       "label":  "Площадь производственно-складской части",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_RENTABLE_COEF",
+                       "section":  "Объект оценки",
+                       "label":  "Коэффициент арендопригодной площади",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_LAND_SHARE",
+                       "section":  "Объект оценки",
+                       "label":  "Доля земельного участка в стоимости ЕОН",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_VACANCY",
+                       "section":  "Доходный подход",
+                       "label":  "Коэффициент недозагрузки",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_OPEX",
+                       "section":  "Доходный подход",
+                       "label":  "Операционные расходы",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_CAP_RATE",
+                       "section":  "Доходный подход",
+                       "label":  "Ставка капитализации",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_WEIGHT_SALE_COMP",
+                       "section":  "Согласование",
+                       "label":  "Вес сравнительного подхода",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "28",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_WEIGHT_SALE_INC",
+                       "section":  "Согласование",
+                       "label":  "Вес доходного подхода",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "28",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_WEIGHT_COST",
+                       "section":  "Согласование",
+                       "label":  "Вес затратного подхода",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "28",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_STEP",
+                       "section":  "Согласование",
+                       "label":  "Шаг округления итога (учебное допущение)",
+                       "unit":  "руб.",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  100000,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "28",
+                       "note":  "",
+                       "formula":  "=D9",
+                       "registry_ref":  true,
+                       "assumption":  true
+                   },
+                   {
+                       "id":  "I_MANUAL_RATE",
+                       "section":  "Доходный подход",
+                       "label":  "Ручная ставка аренды",
+                       "unit":  "руб./кв.м/мес",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  "",
+                       "formula":  "=D6",
+                       "registry_ref":  true
+                   },
+                   {
+                       "id":  "I_S1_AREA",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 1: общая площадь",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_S1_LAND",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 1: площадь земельного участка",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_S1_PRICE",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 1: цена предложения",
+                       "unit":  "руб.",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_S2_AREA",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 2: общая площадь",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_S2_LAND",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 2: площадь земельного участка",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_S2_PRICE",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 2: цена предложения",
+                       "unit":  "руб.",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_S3_AREA",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 3: общая площадь",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_S3_LAND",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 3: площадь земельного участка",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_S3_PRICE",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 3: цена предложения",
+                       "unit":  "руб.",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_S1_ADMIN_AREA",
+                       "section":  "Аналоги продажи",
+                       "label":  "Аналог 1: площадь административно-офисной части",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_ADMIN_RATIO_SALE",
+                       "section":  "Аналоги продажи",
+                       "label":  "Отношение удельной цены административно-офисной части к производственно-складской",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_COEF_LAND_RIGHTS_A3",
+                       "section":  "Корректировки продажи",
+                       "label":  "Аналог 3: коэффициент качества прав на земельный участок",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_TORG_SALE",
+                       "section":  "Корректировки продажи",
+                       "label":  "Корректировка на торг (продажа)",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_DISTRICT_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на район расположения: объект и промзона",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_DISTRICT_A3",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на район расположения: окраина города",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_RAIL_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на ж/д ветку: отсутствует",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_RAIL_A2",
+                       "section":  "Корректировки продажи",
+                       "label":  "Аналог 2: коэффициент на ж/д ветку (вблизи)",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_FENCE_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на ограждение: огорожен",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_FENCE_A2",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на ограждение: не огорожен",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_COLD_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на холодильные камеры: присутствуют",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_COLD_A",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на холодильные камеры: отсутствуют",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_BUILD_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Зависимость удельной цены от площади ОКС: объект",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_BUILD_A1",
+                       "section":  "Корректировки продажи",
+                       "label":  "Зависимость удельной цены от площади ОКС: аналог 1",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_BUILD_A2",
+                       "section":  "Корректировки продажи",
+                       "label":  "Зависимость удельной цены от площади ОКС: аналог 2",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_BUILD_A3",
+                       "section":  "Корректировки продажи",
+                       "label":  "Зависимость удельной цены от площади ОКС: аналог 3",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_SHARE_ZU_A2",
+                       "section":  "Корректировки продажи",
+                       "label":  "Доля ЗУ в стоимости ЕОН: аналог 2",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_LAND_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Зависимость удельной цены от площади ЗУ: объект",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_LAND_A1",
+                       "section":  "Корректировки продажи",
+                       "label":  "Зависимость удельной цены от площади ЗУ: аналог 1",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_LAND_A2",
+                       "section":  "Корректировки продажи",
+                       "label":  "Зависимость удельной цены от площади ЗУ: аналог 2",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_LAND_A3",
+                       "section":  "Корректировки продажи",
+                       "label":  "Зависимость удельной цены от площади ЗУ: аналог 3",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_WALL_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на материал стен: объект (смешанные)",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_WALL_A3",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на материал стен: аналог 3 (сендвич-панели)",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_COND_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на техническое состояние: удовлетворительное",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_COND_A2",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на техническое состояние: требует ремонта",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_INT_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на внутреннюю отделку: без отделки",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_HEAT_OBJ",
+                       "section":  "Корректировки продажи",
+                       "label":  "Коэффициент на отопление: неотапливаемое",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "22",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_R1_AREA",
+                       "section":  "Аналоги аренды",
+                       "label":  "Аналог 1: общая площадь",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_R1_RENT",
+                       "section":  "Аналоги аренды",
+                       "label":  "Аналог 1: арендная плата в месяц",
+                       "unit":  "руб./мес",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_R2_AREA",
+                       "section":  "Аналоги аренды",
+                       "label":  "Аналог 2: общая площадь",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_R2_RENT",
+                       "section":  "Аналоги аренды",
+                       "label":  "Аналог 2: арендная плата в месяц",
+                       "unit":  "руб./мес",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_R3_AREA",
+                       "section":  "Аналоги аренды",
+                       "label":  "Аналог 3: общая площадь",
+                       "unit":  "кв. м",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_R3_RENT",
+                       "section":  "Аналоги аренды",
+                       "label":  "Аналог 3: арендная плата в месяц",
+                       "unit":  "руб./мес",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  1,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_ADMIN_RATIO_RENT",
+                       "section":  "Корректировки аренды",
+                       "label":  "Отношение удельной арендной ставки административно-офисной части к производственно-складской",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_UTIL_A2",
+                       "section":  "Корректировки аренды",
+                       "label":  "Аналог 2: доля коммунальных расходов в арендной ставке",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_TORG_RENT",
+                       "section":  "Корректировки аренды",
+                       "label":  "Корректировка на торг (аренда)",
+                       "unit":  "доля",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_TYPE_RENT_A2",
+                       "section":  "Корректировки аренды",
+                       "label":  "Аналог 2: коэффициент на тип объекта (помещение)",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_RENT_AREA_OBJ",
+                       "section":  "Корректировки аренды",
+                       "label":  "Зависимость удельной арендной ставки от площади: объект",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_RENT_AREA_A1",
+                       "section":  "Корректировки аренды",
+                       "label":  "Зависимость удельной арендной ставки от площади: аналог 1",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_RENT_AREA_A2",
+                       "section":  "Корректировки аренды",
+                       "label":  "Зависимость удельной арендной ставки от площади: аналог 2",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_Y_RENT_AREA_A3",
+                       "section":  "Корректировки аренды",
+                       "label":  "Зависимость удельной арендной ставки от площади: аналог 3",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.0001,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_WALL_RENT_OBJ",
+                       "section":  "Корректировки аренды",
+                       "label":  "Коэффициент на материал стен: объект (смешанные)",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_WALL_RENT_A3",
+                       "section":  "Корректировки аренды",
+                       "label":  "Коэффициент на материал стен: аналог 3 (металлические)",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "I_INT_RENT_OBJ",
+                       "section":  "Корректировки аренды",
+                       "label":  "Коэффициент на внутреннюю отделку: без отделки",
+                       "unit":  "к-т",
+                       "value":  null,
+                       "report_value":  null,
+                       "precision":  0.01,
+                       "quote":  "ЗАПОЛНИТЬ",
+                       "page":  null,
+                       "table":  "ЗАПОЛНИТЬ",
+                       "clause":  "23",
+                       "note":  ""
+                   }
+               ],
+    "sale":  {
+                 "sheet":  "Продажа",
+                 "object_address":  "ЗАПОЛНИТЬ",
+                 "object_source":  "ЗАПОЛНИТЬ",
+                 "refs":  {
+                              "source":  {
+                                             "table":  "ЗАПОЛНИТЬ",
+                                             "page":  "ЗАПОЛНИТЬ"
+                                         },
+                              "address":  {
+                                              "table":  "ЗАПОЛНИТЬ",
+                                              "page":  "ЗАПОЛНИТЬ"
+                                          },
+                              "area":  {
+                                           "table":  "ЗАПОЛНИТЬ",
+                                           "page":  "ЗАПОЛНИТЬ"
+                                       },
+                              "land":  {
+                                           "table":  "ЗАПОЛНИТЬ",
+                                           "page":  "ЗАПОЛНИТЬ"
+                                       },
+                              "price":  {
+                                            "table":  "ЗАПОЛНИТЬ",
+                                            "page":  "ЗАПОЛНИТЬ"
+                                        },
+                              "rate":  {
+                                           "table":  "ЗАПОЛНИТЬ",
+                                           "page":  "ЗАПОЛНИТЬ"
+                                       },
+                              "summary":  {
+                                              "table":  "ЗАПОЛНИТЬ",
+                                              "page":  "ЗАПОЛНИТЬ"
+                                          },
+                              "eon":  {
+                                          "table":  "ЗАПОЛНИТЬ",
+                                          "page":  "ЗАПОЛНИТЬ"
+                                      },
+                              "oks":  {
+                                          "table":  "ЗАПОЛНИТЬ",
+                                          "page":  "ЗАПОЛНИТЬ"
+                                      },
+                              "cv":  {
+                                         "table":  "ЗАПОЛНИТЬ",
+                                         "page":  "ЗАПОЛНИТЬ"
+                                     },
+                              "verif_pages":  {
+                                                  "rates":  null,
+                                                  "adjusted":  null,
+                                                  "sum_percent":  null,
+                                                  "weights":  null,
+                                                  "average":  null,
+                                                  "cv":  null,
+                                                  "eon":  null,
+                                                  "oks":  null
+                                              }
+                          },
+                 "analogs":  [
+                                 {
+                                     "name":  "Аналог 1",
+                                     "address":  "ЗАПОЛНИТЬ",
+                                     "source":  "ЗАПОЛНИТЬ",
+                                     "area_id":  "I_S1_AREA",
+                                     "land_id":  "I_S1_LAND",
+                                     "price_id":  "I_S1_PRICE",
+                                     "report_price_sqm":  null,
+                                     "precision_price_sqm":  1
+                                 },
+                                 {
+                                     "name":  "Аналог 2",
+                                     "address":  "ЗАПОЛНИТЬ",
+                                     "source":  "ЗАПОЛНИТЬ",
+                                     "area_id":  "I_S2_AREA",
+                                     "land_id":  "I_S2_LAND",
+                                     "price_id":  "I_S2_PRICE",
+                                     "report_price_sqm":  null,
+                                     "precision_price_sqm":  1
+                                 },
+                                 {
+                                     "name":  "Аналог 3",
+                                     "address":  "ЗАПОЛНИТЬ",
+                                     "source":  "ЗАПОЛНИТЬ",
+                                     "area_id":  "I_S3_AREA",
+                                     "land_id":  "I_S3_LAND",
+                                     "price_id":  "I_S3_PRICE",
+                                     "report_price_sqm":  null,
+                                     "precision_price_sqm":  1
+                                 }
+                             ],
+                 "adjustments":  [
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Имущественные права",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Передаваемые права земельного участка",
+                                         "coef_label":  "Коэффициент качества прав на ЗУ",
+                                         "object_coef":  1.0,
+                                         "analog_coefs":  [
+                                                              1.0,
+                                                              1.0,
+                                                              "{{I_COEF_LAND_RIGHTS_A3}}"
+                                                          ],
+                                         "shares":  [
+                                                        "{{I_LAND_SHARE}}",
+                                                        "{{I_SHARE_ZU_A2}}",
+                                                        "{{I_LAND_SHARE}}"
+                                                    ],
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Обременения (ограничения) имущественных прав",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Обременение объекта договорами аренды",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Сервитуты",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Условия финансирования",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Условия продажи",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Дата предложения / сделки",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "direct",
+                                         "label":  "Отличие цены предложения от цены сделки (торг)",
+                                         "percent_formulas":  [
+                                                                  "0",
+                                                                  "{{I_TORG_SALE}}",
+                                                                  "{{I_TORG_SALE}}"
+                                                              ],
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  true,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Район расположения",
+                                         "coef_label":  "Коэффициент на район расположения",
+                                         "object_coef":  "{{I_DISTRICT_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_DISTRICT_OBJ}}",
+                                                              "{{I_DISTRICT_OBJ}}",
+                                                              "{{I_DISTRICT_A3}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Наличие ж/д ветки",
+                                         "coef_label":  "Коэффициент на ж/д ветку",
+                                         "object_coef":  "{{I_RAIL_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_RAIL_OBJ}}",
+                                                              "{{I_RAIL_A2}}",
+                                                              "{{I_RAIL_OBJ}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Доступ к объекту",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Наличие ограждения",
+                                         "coef_label":  "Коэффициент на ограждение",
+                                         "object_coef":  "{{I_FENCE_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_FENCE_OBJ}}",
+                                                              "{{I_FENCE_A2}}",
+                                                              "{{I_FENCE_A2}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Текущее использование (назначение частей комплекса)",
+                                         "coef_label":  "Коэффициент функционального назначения",
+                                         "object_coef":  "=ROUND(({{I_ADMIN_AREA}}/{{I_AREA}}*{{I_ADMIN_RATIO_SALE}})+({{I_PROD_AREA}}/{{I_AREA}}),3)",
+                                         "analog_coefs":  [
+                                                              "=ROUND(({{I_S1_ADMIN_AREA}}/{{I_S1_AREA}}*{{I_ADMIN_RATIO_SALE}})+(({{I_S1_AREA}}-{{I_S1_ADMIN_AREA}})/{{I_S1_AREA}}),3)",
+                                                              1.0,
+                                                              1.0
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Этажность",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Тип объекта",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Наличие грузоподъемных механизмов",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Наличие холодильных камер",
+                                         "coef_label":  "Коэффициент на холодильные камеры",
+                                         "object_coef":  "{{I_COLD_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_COLD_A}}",
+                                                              "{{I_COLD_A}}",
+                                                              "{{I_COLD_A}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Тип парковки",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Площадь ОКС",
+                                         "coef_label":  "Зависимость удельной цены от площади",
+                                         "object_coef":  "{{I_Y_BUILD_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_Y_BUILD_A1}}",
+                                                              "{{I_Y_BUILD_A2}}",
+                                                              "{{I_Y_BUILD_A3}}"
+                                                          ],
+                                         "shares":  [
+                                                        "1-{{I_LAND_SHARE}}",
+                                                        "1-{{I_SHARE_ZU_A2}}",
+                                                        "1-{{I_LAND_SHARE}}"
+                                                    ],
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Площадь земельного участка",
+                                         "coef_label":  "Зависимость удельной цены от площади ЗУ",
+                                         "object_coef":  "{{I_Y_LAND_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_Y_LAND_A1}}",
+                                                              "{{I_Y_LAND_A2}}",
+                                                              "{{I_Y_LAND_A3}}"
+                                                          ],
+                                         "shares":  [
+                                                        "{{I_LAND_SHARE}}",
+                                                        "{{I_SHARE_ZU_A2}}",
+                                                        "{{I_LAND_SHARE}}"
+                                                    ],
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Конструктивные характеристики (материал стен)",
+                                         "coef_label":  "Коэффициент на материал стен",
+                                         "object_coef":  "{{I_WALL_OBJ}}",
+                                         "analog_coefs":  [
+                                                              1.0,
+                                                              1.0,
+                                                              "{{I_WALL_A3}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Техническое состояние",
+                                         "coef_label":  "Коэффициент на техническое состояние",
+                                         "object_coef":  "{{I_COND_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_COND_OBJ}}",
+                                                              "{{I_COND_A2}}",
+                                                              "{{I_COND_OBJ}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Состояние внутренней отделки",
+                                         "coef_label":  "Коэффициент на внутреннюю отделку",
+                                         "object_coef":  "{{I_INT_OBJ}}",
+                                         "analog_coefs":  [
+                                                              1.0,
+                                                              "{{I_INT_OBJ}}",
+                                                              "{{I_INT_OBJ}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Внутренние системы инженерного оборудования (отопление)",
+                                         "coef_label":  "Коэффициент на отопление",
+                                         "object_coef":  "{{I_HEAT_OBJ}}",
+                                         "analog_coefs":  [
+                                                              1.0,
+                                                              "{{I_HEAT_OBJ}}",
+                                                              "{{I_HEAT_OBJ}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Высота потолка",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Наличие движимого имущества",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Уровень операционных расходов",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Условия аренды",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Состав арендаторов",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "22"
+                                     }
+                                 ],
+                 "weights_precision":  4,
+                 "report":  {
+                                "adjusted":  [
+                                                 null,
+                                                 null,
+                                                 null
+                                             ],
+                                "sum_percent":  [
+                                                    null,
+                                                    null,
+                                                    null
+                                                ],
+                                "weights":  [
+                                                null,
+                                                null,
+                                                null
+                                            ],
+                                "average":  null,
+                                "eon":  null,
+                                "oks":  null,
+                                "cv":  null,
+                                "precision_adjusted":  1,
+                                "precision_percent":  0.0001,
+                                "precision_weight":  0.0001,
+                                "precision_average":  1,
+                                "precision_eon":  1,
+                                "precision_oks":  1,
+                                "precision_cv":  0.0001
+                            },
+                 "inv_precision":  5
+             },
+    "rent":  {
+                 "sheet":  "Аренда",
+                 "object_address":  "ЗАПОЛНИТЬ",
+                 "object_source":  "ЗАПОЛНИТЬ",
+                 "refs":  {
+                              "source":  {
+                                             "table":  "ЗАПОЛНИТЬ",
+                                             "page":  "ЗАПОЛНИТЬ"
+                                         },
+                              "address":  {
+                                              "table":  "ЗАПОЛНИТЬ",
+                                              "page":  "ЗАПОЛНИТЬ"
+                                          },
+                              "area":  {
+                                           "table":  "ЗАПОЛНИТЬ",
+                                           "page":  "ЗАПОЛНИТЬ"
+                                       },
+                              "rent":  {
+                                           "table":  "ЗАПОЛНИТЬ",
+                                           "page":  "ЗАПОЛНИТЬ"
+                                       },
+                              "rate":  {
+                                           "table":  "ЗАПОЛНИТЬ",
+                                           "page":  "ЗАПОЛНИТЬ"
+                                       },
+                              "summary":  {
+                                              "table":  "ЗАПОЛНИТЬ",
+                                              "page":  "ЗАПОЛНИТЬ"
+                                          },
+                              "cv":  {
+                                         "table":  "ЗАПОЛНИТЬ",
+                                         "page":  "ЗАПОЛНИТЬ"
+                                     },
+                              "verif_pages":  {
+                                                  "rates":  null,
+                                                  "adjusted":  null,
+                                                  "sum_percent":  null,
+                                                  "weights":  null,
+                                                  "average":  null,
+                                                  "cv":  null
+                                              }
+                          },
+                 "analogs":  [
+                                 {
+                                     "name":  "Аналог 1",
+                                     "address":  "ЗАПОЛНИТЬ",
+                                     "source":  "ЗАПОЛНИТЬ",
+                                     "area_id":  "I_R1_AREA",
+                                     "rent_id":  "I_R1_RENT",
+                                     "report_rate":  null,
+                                     "precision_rate":  1
+                                 },
+                                 {
+                                     "name":  "Аналог 2",
+                                     "address":  "ЗАПОЛНИТЬ",
+                                     "source":  "ЗАПОЛНИТЬ",
+                                     "area_id":  "I_R2_AREA",
+                                     "rent_id":  "I_R2_RENT",
+                                     "report_rate":  null,
+                                     "precision_rate":  1
+                                 },
+                                 {
+                                     "name":  "Аналог 3",
+                                     "address":  "ЗАПОЛНИТЬ",
+                                     "source":  "ЗАПОЛНИТЬ",
+                                     "area_id":  "I_R3_AREA",
+                                     "rent_id":  "I_R3_RENT",
+                                     "report_rate":  null,
+                                     "precision_rate":  1
+                                 }
+                             ],
+                 "adjustments":  [
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Качество прав",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Способ платежа",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Условия договора аренды",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "direct",
+                                         "label":  "Коммунальные расходы",
+                                         "percent_formulas":  [
+                                                                  "0",
+                                                                  "-{{I_UTIL_A2}}",
+                                                                  "0"
+                                                              ],
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Условия продажи",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Дата предложения / сделки",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "direct",
+                                         "label":  "Отличие цены предложения от цены сделки (торг)",
+                                         "percent_formulas":  [
+                                                                  "{{I_TORG_RENT}}",
+                                                                  "{{I_TORG_RENT}}",
+                                                                  "{{I_TORG_RENT}}"
+                                                              ],
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  true,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Район расположения",
+                                         "coef_label":  "Коэффициент на район расположения",
+                                         "object_coef":  "{{I_DISTRICT_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_DISTRICT_OBJ}}",
+                                                              "{{I_DISTRICT_OBJ}}",
+                                                              "{{I_DISTRICT_A3}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Наличие ж/д ветки",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Доступ к объекту",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Наличие ограждения",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Текущее использование (назначение частей комплекса)",
+                                         "coef_label":  "Коэффициент функционального назначения",
+                                         "object_coef":  "=ROUND(({{I_ADMIN_AREA}}/{{I_AREA}}*{{I_ADMIN_RATIO_RENT}})+({{I_PROD_AREA}}/{{I_AREA}}),3)",
+                                         "analog_coefs":  [
+                                                              1.0,
+                                                              1.0,
+                                                              1.0
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Этажность",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Тип объекта",
+                                         "coef_label":  "Коэффициент на тип объекта",
+                                         "object_coef":  1.0,
+                                         "analog_coefs":  [
+                                                              1.0,
+                                                              "{{I_TYPE_RENT_A2}}",
+                                                              1.0
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Наличие грузоподъемных механизмов",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Наличие холодильных камер",
+                                         "coef_label":  "Коэффициент на холодильные камеры",
+                                         "object_coef":  "{{I_COLD_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_COLD_A}}",
+                                                              "{{I_COLD_A}}",
+                                                              "{{I_COLD_A}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Тип парковки",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Площадь",
+                                         "coef_label":  "Зависимость удельной арендной ставки от площади",
+                                         "object_coef":  "{{I_Y_RENT_AREA_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_Y_RENT_AREA_A1}}",
+                                                              "{{I_Y_RENT_AREA_A2}}",
+                                                              "{{I_Y_RENT_AREA_A3}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Конструктивные характеристики (материал стен)",
+                                         "coef_label":  "Коэффициент на материал стен",
+                                         "object_coef":  "{{I_WALL_RENT_OBJ}}",
+                                         "analog_coefs":  [
+                                                              1.0,
+                                                              1.0,
+                                                              "{{I_WALL_RENT_A3}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Техническое состояние",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Состояние внутренней отделки",
+                                         "coef_label":  "Коэффициент на внутреннюю отделку",
+                                         "object_coef":  "{{I_INT_RENT_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_INT_RENT_OBJ}}",
+                                                              1.0,
+                                                              "{{I_INT_RENT_OBJ}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "ratio",
+                                         "label":  "Внутренние системы инженерного оборудования (отопление)",
+                                         "coef_label":  "Коэффициент на отопление",
+                                         "object_coef":  "{{I_HEAT_OBJ}}",
+                                         "analog_coefs":  [
+                                                              "{{I_HEAT_OBJ}}",
+                                                              1.0,
+                                                              "{{I_HEAT_OBJ}}"
+                                                          ],
+                                         "shares":  null,
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23",
+                                         "exclude":  false,
+                                         "note":  ""
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Уровень операционных расходов",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     },
+                                     {
+                                         "kind":  "zero",
+                                         "label":  "Наличие движимого имущества",
+                                         "texts":  [
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ",
+                                                       "ЗАПОЛНИТЬ"
+                                                   ],
+                                         "report_table":  "ЗАПОЛНИТЬ",
+                                         "report_page":  "ЗАПОЛНИТЬ",
+                                         "ref_table":  "ЗАПОЛНИТЬ",
+                                         "ref_page":  "ЗАПОЛНИТЬ",
+                                         "clause":  "23"
+                                     }
+                                 ],
+                 "weights_precision":  5,
+                 "report":  {
+                                "adjusted":  [
+                                                 null,
+                                                 null,
+                                                 null
+                                             ],
+                                "sum_percent":  [
+                                                    null,
+                                                    null,
+                                                    null
+                                                ],
+                                "weights":  [
+                                                null,
+                                                null,
+                                                null
+                                            ],
+                                "average":  null,
+                                "cv":  null,
+                                "precision_adjusted":  1,
+                                "precision_percent":  0.0001,
+                                "precision_weight":  1E-05,
+                                "precision_average":  1,
+                                "precision_cv":  0.0001
+                            },
+                 "inv_precision":  4
+             },
+    "calc":  {
+                 "title":  "РАСЧЕТ",
+                 "income":  {
+                                "report":  {
+                                               "area":  null,
+                                               "land":  null,
+                                               "rentable_coef":  null,
+                                               "rentable_area":  null,
+                                               "rate":  null,
+                                               "annual_rate":  null,
+                                               "pvd":  null,
+                                               "vacancy":  null,
+                                               "load":  null,
+                                               "vod":  null,
+                                               "opex":  null,
+                                               "opex_amount":  null,
+                                               "noi":  null,
+                                               "cap_rate":  null,
+                                               "eon":  null,
+                                               "land_share":  null,
+                                               "oks":  null
+                                           },
+                                "precision":  {
+                                                  "area":  0.01,
+                                                  "land":  0.01,
+                                                  "rentable_coef":  0.01,
+                                                  "rentable_area":  0.1,
+                                                  "rate":  1,
+                                                  "annual_rate":  1,
+                                                  "pvd":  1,
+                                                  "vacancy":  0.01,
+                                                  "load":  0.001,
+                                                  "vod":  1,
+                                                  "opex":  0.01,
+                                                  "opex_amount":  1,
+                                                  "noi":  1,
+                                                  "cap_rate":  0.01,
+                                                  "eon":  1,
+                                                  "land_share":  0.01,
+                                                  "oks":  1
+                                              }
+                            },
+                 "comparative":  {
+                                     "report":  {
+                                                    "adjusted":  [
+                                                                     null,
+                                                                     null,
+                                                                     null
+                                                                 ],
+                                                    "weights":  [
+                                                                    null,
+                                                                    null,
+                                                                    null
+                                                                ],
+                                                    "average":  null,
+                                                    "eon":  null,
+                                                    "oks":  null,
+                                                    "cv":  null
+                                                },
+                                     "precision":  {
+                                                       "adjusted":  1,
+                                                       "weights":  0.0001,
+                                                       "average":  1,
+                                                       "eon":  1,
+                                                       "oks":  1,
+                                                       "cv":  0.0001
+                                                   }
+                                 },
+                 "cost":  {
+                              "report_value":  null,
+                              "report_note":  "ЗАПОЛНИТЬ",
+                              "justification":  "ЗАПОЛНИТЬ",
+                              "page":  null
+                          },
+                 "reconciliation":  {
+                                        "report":  {
+                                                       "comp_value":  null,
+                                                       "comp_weight":  null,
+                                                       "comp_contrib":  null,
+                                                       "inc_value":  null,
+                                                       "inc_weight":  null,
+                                                       "inc_contrib":  null,
+                                                       "cost_value":  null,
+                                                       "cost_weight":  null,
+                                                       "cost_contrib":  null,
+                                                       "sum_weights":  null,
+                                                       "weighted":  null,
+                                                       "step":  null,
+                                                       "final":  null
+                                                   },
+                                        "precision":  {
+                                                          "comp_value":  1,
+                                                          "comp_weight":  0.001,
+                                                          "comp_contrib":  1,
+                                                          "inc_value":  1,
+                                                          "inc_weight":  0.001,
+                                                          "inc_contrib":  1,
+                                                          "cost_value":  1,
+                                                          "cost_weight":  0.001,
+                                                          "cost_contrib":  1,
+                                                          "sum_weights":  0.001,
+                                                          "weighted":  1,
+                                                          "step":  1,
+                                                          "final":  100000
+                                                      }
+                                    },
+                 "interval":  {
+                                  "required":  false,
+                                  "reason":  "ЗАПОЛНИТЬ",
+                                  "quote":  "ЗАПОЛНИТЬ",
+                                  "page":  null,
+                                  "clause":  "30"
+                              }
+             }
+}
